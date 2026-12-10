@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,17 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    const internalApi = process.env.API_INTERNAL_URL;
+    if (!internalApi) return [];
+
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${internalApi.replace(/\/$/, "")}/api/:path*`,
+      },
+    ];
   },
 };
 

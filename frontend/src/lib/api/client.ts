@@ -31,7 +31,9 @@ export class ApiError extends Error {
 const DEFAULT_API_BASE = "http://localhost:3001";
 
 export function getApiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_BASE).replace(/\/$/, "");
+  const configured = process.env.NEXT_PUBLIC_API_URL;
+  const base = configured === undefined ? DEFAULT_API_BASE : configured;
+  return base.replace(/\/$/, "");
 }
 
 function buildQueryString(params: Record<string, string | number | undefined>): string {
