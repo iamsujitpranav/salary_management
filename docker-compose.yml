@@ -1,12 +1,11 @@
 services:
   postgres:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: ${POSTGRES_DB:-salary_hub_development}
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: ${POSTGRES_DB:-salary_hub_production}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,33 +18,37 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
     environment:
       RAILS_ENV: production
-      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-salary_hub_development}
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-salary_hub_production}
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:-replace-with-secure-secret-key-base-in-production}
       RAILS_LOG_TO_STDOUT: "true"
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
-      PORT: "3001"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:7200,http://82.29.162.82:7200,https://salary_management_task.sujitpranavreddy.dev}
+      PORT: "7201"
     ports:
-      - "3001:3001"
+      - "7201:7201"
     command: >
-      sh -c "bundle exec rails db:prepare db:seed && bundle exec puma -C config/puma.rb -p 3001"
+      sh -c "bundle exec rails db:prepare db:seed && bundle exec puma -C config/puma.rb -p 7201"
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        API_INTERNAL_URL: ${API_INTERNAL_URL:-http://backend:7201}
+    restart: unless-stopped
     depends_on:
       - backend
     environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://backend:7201}
+      PORT: "7200"
     ports:
-      - "3000:3000"
+      - "7200:7200"
 
 volumes:
   postgres_data:
