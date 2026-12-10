@@ -1,0 +1,34 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local Postgres / logs / LSP
+.pgdata/
+.ruby-lsp/
+*.log
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+
+# Rails
+backend/log/*
+!backend/log/.keep
+backend/tmp/*
+!backend/tmp/.keep
+backend/storage/*
+!backend/storage/.keep
+backend/config/master.key
+backend/.bundle/
+backend/vendor/bundle/
