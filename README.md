@@ -2,6 +2,12 @@
 
 An end-to-end salary management and compensation analytics application built for HR Managers handling **10,000+ employees**, using **Ruby on Rails 8**, **PostgreSQL**, **Next.js (TypeScript)**, and **Tailwind CSS** (light theme).
 
+**Live Deployment:** https://salary-management-task.sujitpranavreddy.dev/
+
+- **Salary Insights Dashboard:** https://salary-management-task.sujitpranavreddy.dev/
+- **Employee Directory:** https://salary-management-task.sujitpranavreddy.dev/employees
+- **API Health Check:** https://salary-management-task.sujitpranavreddy.dev/api/v1/health
+
 ---
 
 ## Architecture & Engineering Principles
@@ -112,6 +118,7 @@ Or use the root `Makefile` shortcuts (`make test`, `make lint`, `make seed`, `ma
 
 ## Deployment
 
+- **Live Production URL**: https://salary-management-task.sujitpranavreddy.dev/ (reverse-proxied via Caddy with automatic HTTPS to Next.js on port `7200` and Rails 8 API on port `7201`).
 - **Docker Compose**: Run the full stack (`postgres`, `backend`, `frontend`) with:
   ```bash
   docker compose up --build
