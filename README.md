@@ -106,6 +106,8 @@ npm run lint
 npm run build
 ```
 
+Or use the root `Makefile` shortcuts (`make test`, `make lint`, `make seed`, `make reseed`, `make build`).
+
 ---
 
 ## Deployment
