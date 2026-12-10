@@ -27,7 +27,7 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-salary_hub_production}
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:-replace-with-secure-secret-key-base-in-production}
       RAILS_LOG_TO_STDOUT: "true"
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:7200,http://82.29.162.82:7200,https://salary_management_task.sujitpranavreddy.dev}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:7200,http://82.29.162.82:7200,https://salary-management-task.sujitpranavreddy.dev}
       PORT: "7201"
     ports:
       - "7201:7201"
